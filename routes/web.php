@@ -7,6 +7,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\MandorController;
+use App\Http\Controllers\Admin\PetugasController;
 
 /*
 |--------------------------------------------------------------------------
@@ -72,4 +74,48 @@ Route::prefix('admin/account')
         Route::post('/update/{id}', 'update')->name('update');
         Route::get('/delete/{id}', 'delete')->name('delete');
         Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Account
+    });
+
+    // Account
+Route::prefix('admin/account')
+    ->name('admin.account.')
+    ->middleware('cekLevel:1')
+    ->controller(AccountController::class)
+    ->group(function () {
+        Route::get('/', 'read')->name('read');
+        Route::get('/add', 'add')->name('add');
+        Route::post('/create', 'create')->name('create');
+        Route::get('/edit/{id}', 'edit')->name('edit');
+        Route::post('/update/{id}', 'update')->name('update');
+        Route::get('/delete/{id}', 'delete')->name('delete');
+        Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Account
+    });
+
+    // Account
+Route::prefix('admin/mandor')
+    ->name('admin.mandor.')
+    ->middleware('cekLevel:1')
+    ->controller(MandorController::class)
+    ->group(function () {
+        Route::get('/', 'read')->name('read');
+        Route::get('/add', 'add')->name('add');
+        Route::post('/create', 'create')->name('create');
+        Route::get('/edit/{id}', 'edit')->name('edit');
+        Route::post('/update/{id}', 'update')->name('update');
+        Route::get('/delete/{id}', 'delete')->name('delete');
+        Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Mandor
+    });
+
+    Route::prefix('admin/petugas')
+    ->name('admin.petugas.')
+    ->middleware('cekLevel:1')
+    ->controller(PetugasController::class)
+    ->group(function () {
+        Route::get('/', 'read')->name('read');
+        Route::get('/add', 'add')->name('add');
+        Route::post('/create', 'create')->name('create');
+        Route::get('/edit/{id}', 'edit')->name('edit');
+        Route::post('/update/{id}', 'update')->name('update');
+        Route::get('/delete/{id}', 'delete')->name('delete');
+        Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Petugas
     });
