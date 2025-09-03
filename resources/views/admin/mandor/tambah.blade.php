@@ -7,13 +7,13 @@
       <div class="row">
          <div class="col-md-12 col-sm-12">
             <div class="title">
-               <h4>Data mandor</h4>
+               <h4>Data Mandor</h4>
             </div>
             <nav aria-label="breadcrumb" role="navigation">
                <ol class="breadcrumb">
                   <li class="breadcrumb-item"><a href="#">Data Input</a></li>
-                  <li class="breadcrumb-item"><a href="/admin/mandor">Data mandor</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">Tambah Data mandor</li>
+                  <li class="breadcrumb-item"><a href="/admin/mandor">Data Mandor</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Tambah Data Mandor</li>
                </ol>
             </nav>
          </div>
@@ -23,7 +23,7 @@
    <div class="pd-20 card-box mb-30">
       <div class="clearfix">
          <div class="pull-left">
-            <h2 class="text-primary h2"><i class="icon-copy dw dw-add-file-1"></i> Tambah Data mandor</h2>
+            <h2 class="text-primary h2"><i class="icon-copy dw dw-add-file-1"></i> Tambah Data Mandor</h2>
          </div>
          <div class="pull-right">
             <a href="/admin/mandor" class="btn btn-primary btn-sm"><i class="fa fa-arrow-left"></i> Back</a>
@@ -35,31 +35,21 @@
          <div class="row">
             <div class="col-md-6">
                <div class="form-group">
-                  <label>Nama mandor<span class="text-danger">*</span></label>
-                  <input type="text" autofocus name="name" required class="form-control" placeholder="Masukkan Nama mandor .....">
+                  <label>Nama Mandor<span class="text-danger">*</span></label>
+                  <input type="text" autofocus name="nama" required class="form-control" placeholder="Masukkan Nama Mandor .....">
                </div>
             </div>
             <div class="col-md-6">
                <div class="form-group">
-                  <label>Type mandor<span class="text-danger">*</span></label>
-                  <select class="form-control" required name="level">
-                     <option value="">-- Pilih Type mandor --</option>
-                     <option value="1">Admin</option>
-                     <option value="2">Mandor</option>
-                     
-                  </select>
+                  <label>Nomor HP<span class="text-danger">*</span></label>
+                  <input type="text" name="no-hp" required class="form-control" placeholder="Masukkan Nomor HP .....">
                </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-12">
                <div class="form-group">
-                  <label>Username mandor<span class="text-danger">*</span></label>
-                  <input type="text" name="username" required class="form-control" placeholder="Masukkan Username mandor .....">
-               </div>
-            </div>
-            <div class="col-md-6">
-               <div class="form-group">
-                  <label>Password mandor<span class="text-danger">*</span></label>
-                  <input type="text" name="password" required class="form-control" placeholder="Masukkan Password mandor ....." value="Presensi2025">
+                  <label>Foto Mandor</label>
+                  <input type="file" name="foto" class="form-control" accept="image/*">
+                  <small class="form-text text-muted">Format: JPG, PNG, GIF. Maksimal 2MB</small>
                </div>
             </div>
          </div>
@@ -68,13 +58,4 @@
    </div>
    <!-- Striped table End -->
 </div>
-<script>
-   function formatNumber(input) {
-       // Menghapus semua karakter kecuali angka
-       let value = input.value.replace(/\D/g, '');
-       
-       // Menambahkan format pemisah ribuan
-       input.value = new Intl.NumberFormat().format(value);
-   }
-</script>
 @endsection

@@ -6,9 +6,12 @@ use App\Http\Controllers\Auth\LoginController;
 
 use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\DatalokasiController;
 use App\Http\Controllers\Admin\MandorController;
 use App\Http\Controllers\Admin\PetugasController;
+use Illuminate\Support\Facades\Artisan;
 
 /*
 |--------------------------------------------------------------------------
@@ -60,12 +63,12 @@ Route::prefix('admin/kategori')
         Route::post('/update/{id}', 'update')->name('update');
         Route::get('/delete/{id}', 'delete')->name('delete');
     });
-    
-// Account
-Route::prefix('admin/account')
-    ->name('admin.account.')
-    ->middleware('cekLevel:1')
-    ->controller(AccountController::class)
+
+// Lokasi
+Route::prefix('admin/lokasi')
+    ->name('admin.lokasi.')
+    ->middleware('cekLevel:1 2')
+    ->controller(LokasiController::class)
     ->group(function () {
         Route::get('/', 'read')->name('read');
         Route::get('/add', 'add')->name('add');
@@ -73,10 +76,9 @@ Route::prefix('admin/account')
         Route::get('/edit/{id}', 'edit')->name('edit');
         Route::post('/update/{id}', 'update')->name('update');
         Route::get('/delete/{id}', 'delete')->name('delete');
-        Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Account
     });
-
-    // Account
+    
+// Account
 Route::prefix('admin/account')
     ->name('admin.account.')
     ->middleware('cekLevel:1')
@@ -119,3 +121,5 @@ Route::prefix('admin/mandor')
         Route::get('/delete/{id}', 'delete')->name('delete');
         Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Petugas
     });
+
+   

@@ -45,6 +45,8 @@
                   <select class="form-control" required name="level">
                      <option value="">-- Pilih Type Account --</option>
                      <option value="1">Admin</option>
+                     <option value="2">Mandor</option>
+                     <option value="1">Petugas</option>
                   </select>
                </div>
             </div>

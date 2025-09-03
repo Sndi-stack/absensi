@@ -45,6 +45,8 @@
                   <select class="form-control" required name="level">
                      <option value="">-- Pilih Type Account --</option>
                      <option value="1" @if($account->level == '1') selected @endif>Admin</option>
+                     <option value="2" @if($account->level == '2') selected @endif>Mandor</option>
+                     <option value="3" @if($account->level == '3') selected @endif>Petugas</option>
                   </select>
                </div>
             </div>

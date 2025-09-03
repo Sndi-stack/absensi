@@ -7,13 +7,13 @@
       <div class="row">
          <div class="col-md-6 col-sm-12">
             <div class="title">
-               <h4>Data petugas</h4>
+               <h4>Data Petugas</h4>
             </div>
             <nav aria-label="breadcrumb" role="navigation">
                <ol class="breadcrumb">
                   <li class="breadcrumb-item"><a href="#">Data Input</a></li>
-                  <li class="breadcrumb-item"><a href="/admin/petugas">Data petugas</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">Edit Data petugas</li>
+                  <li class="breadcrumb-item"><a href="/admin/petugas">Data Petugas</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Edit Data Petugas</li>
                </ol>
             </nav>
          </div>
@@ -23,7 +23,7 @@
    <div class="pd-20 card-box mb-30">
       <div class="clearfix">
          <div class="pull-left">
-            <h2 class="text-primary h2"><i class="icon-copy dw dw-edit-1"></i> Edit Data petugas</h2>
+            <h2 class="text-primary h2"><i class="icon-copy dw dw-edit-1"></i> Edit Data Petugas</h2>
          </div>
          <div class="pull-right">
             <a href="/admin/petugas" class="btn btn-primary btn-sm"><i class="fa fa-arrow-left"></i> Back</a>
@@ -33,25 +33,33 @@
       <form action="/admin/petugas/update/{{$petugas->id}}" method="POST" enctype="multipart/form-data">
          {{ csrf_field() }}
          <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-6">
                <div class="form-group">
-                  <label>Nama petugas<span class="text-danger">*</span></label>
-                  <input type="text" autofocus name="name" required class="form-control" value="{{$petugas->name}}" placeholder="Masukkan Nama petugas .....">
+                  <label>Nama Petugas<span class="text-danger">*</span></label>
+                  <input type="text" autofocus name="nama" required class="form-control" value="{{$petugas->nama}}" placeholder="Masukkan Nama Petugas .....">
                </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-6">
                <div class="form-group">
-                  <label>Type petugas<span class="text-danger">*</span></label>
-                  <select class="form-control" required name="level">
-                     <option value="">-- Pilih Type petugas --</option>
-                     <option value="3" @if($petugas->level == '3') selected @endif>Petugas</option>
-                  </select>
+                  <label>Nomor HP<span class="text-danger">*</span></label>
+                  <input type="text" name="no-hp" required class="form-control" value="{{$petugas->{'no-hp'} }}" placeholder="Masukkan Nomor HP .....">
                </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-6">
                <div class="form-group">
-                  <label>Username petugas<span class="text-danger">*</span></label>
-                  <input type="text" name="username" required class="form-control" value="{{$petugas->username}}" placeholder="Masukkan Username petugas .....">
+                  <label>Foto Petugas</label>
+                  <input type="file" name="foto" class="form-control" accept="image/*">
+                  <small class="form-text text-muted">Format: JPG, PNG, GIF. Maksimal 2MB</small>
+               </div>
+            </div>
+            <div class="col-md-6">
+               <div class="form-group">
+                  <label>Foto Saat Ini</label>
+                  @if(!empty($petugas->foto))
+                     <img src="{{ asset('storage/' . $petugas->foto) }}" alt="foto" style="height:100px;object-fit:cover;" class="img-thumbnail">
+                  @else
+                     <p class="text-muted">Tidak ada foto</p>
+                  @endif
                </div>
             </div>
          </div>

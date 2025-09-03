@@ -15,7 +15,10 @@ class AccountController extends Controller
     }
     
     public function read(){
-        $account = DB::table('users')->where('level','1')->orderBy('id','DESC')->get();
+        $account = DB::table('users')
+        ->whereIn('level',['1','2','3'])
+        ->orderBy('id','DESC')
+        ->get();
 
         return view('admin.account.index',['account'=>$account]);
     }

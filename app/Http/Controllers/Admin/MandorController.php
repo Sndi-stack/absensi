@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\DB;
-use Auth;
+use App\Models\Mandor;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MandorController extends Controller
 {
@@ -13,62 +13,87 @@ class MandorController extends Controller
     {
         $this->middleware('auth');
     }
-    
-    public function read(){
-        $mandor = DB::table('users')
-        ->where('level',['2'])
-        ->orderBy('id','DESC')
-        ->get();
 
-        return view('admin.mandor.index',['mandor'=>$mandor]);
+    public function read()
+    {
+        $mandor = Mandor::orderBy('id', 'DESC')->get();
+
+        return view('admin.mandor.index', ['mandor' => $mandor]);
     }
 
-    public function add(){
+    public function add()
+    {
         return view('admin.mandor.tambah');
     }
 
-    public function create(Request $request){
-        DB::table('users')->insert([  
-            'name' => $request->name,
-            'password' => bcrypt($request->password),
-            'username' => $request->username,
-            'level' => $request->level
+    public function create(Request $request)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'no-hp' => 'required|string',
+            'foto' => 'nullable|image|max:2048',
         ]);
 
-        return redirect('/admin/mandor')->with("success","Data Berhasil Ditambah !");
-    }
+        $fotoPath = null;
+        if ($request->hasFile('foto')) {
+            $fotoPath = $request->file('foto')->store('mandor', 'public');
+        }
 
-    public function edit($id){
-        $mandor= DB::table('users')->where('id',$id)->first();
-
-        return view('admin.mandor.edit',['mandor'=>$mandor]);
-    }
-
-    public function update(Request $request, $id) {
-        DB::table('users')  
-            ->where('id', $id)
-            ->update([
-            'name' => $request->name,
-            'username' => $request->username,
-            'level' => $request->level
+        Mandor::create([
+            'nama' => $validated['nama'],
+            'no-hp' => $validated['no-hp'],
+            'foto' => $fotoPath,
         ]);
 
-        return redirect('/admin/mandor')->with("success","Data Berhasil Diupdate !");
+        return redirect('/admin/mandor')->with('success', 'Data Berhasil Ditambah !');
+    }
+
+    public function edit($id)
+    {
+        $mandor = Mandor::findOrFail($id);
+
+        return view('admin.mandor.edit', ['mandor' => $mandor]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'no-hp' => 'required|string',
+            'foto' => 'nullable|image|max:2048',
+        ]);
+
+        $mandor = Mandor::findOrFail($id);
+
+        $fotoPath = $mandor->foto ?? null;
+        if ($request->hasFile('foto')) {
+            // Hapus foto lama jika ada
+            if ($mandor->foto) {
+                Storage::disk('public')->delete($mandor->foto);
+            }
+            $fotoPath = $request->file('foto')->store('mandor', 'public');
+        }
+
+        $mandor->update([
+            'nama' => $validated['nama'],
+            'no-hp' => $validated['no-hp'],
+            'foto' => $fotoPath,
+        ]);
+
+        return redirect('/admin/mandor')->with('success', 'Data Berhasil Diupdate !');
     }
 
     public function delete($id)
     {
-        DB::table('users')->where('id',$id)->delete();
+        $mandor = Mandor::findOrFail($id);
+        
+        // Hapus foto jika ada
+        if ($mandor->foto) {
+            Storage::disk('public')->delete($mandor->foto);
+        }
+        
+        $mandor->delete();
 
-        return redirect('/admin/mandor')->with("success","Data Berhasil Dihapus !");
-    }
-
-    public function reset($id){
-        DB::table('users')  
-            ->where('id', $id)
-            ->update([
-            'password' => bcrypt('Presensi2025')]);
-
-        return redirect('/admin/mandor')->with("success","Password Berhasil Direset ! | Password Default : Presensi2025");
+        return redirect('/admin/mandor')->with('success', 'Data Berhasil Dihapus !');
     }
 }

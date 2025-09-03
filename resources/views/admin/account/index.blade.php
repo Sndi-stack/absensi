@@ -66,7 +66,9 @@
                   @if($data->level == '1')
                      <button class="btn btn-primary btn-xs">Admin</button>
                   @elseif($data->level == '2')
-                     <button class="btn btn-info btn-xs">Pustakawan</button>
+                     <button class="btn btn-info btn-xs">Mandor</button>
+                  @elseif($data->level == '3')
+                     <button class="btn btn-info btn-xs">Petugas</button>
                   @endif
                </td>
                <td class="text-center" width="15%">
