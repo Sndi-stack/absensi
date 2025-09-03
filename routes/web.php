@@ -122,4 +122,17 @@ Route::prefix('admin/mandor')
         Route::get('/reset/{id}', 'reset')->name('reset'); // Hanya untuk Petugas
     });
 
+    Route::prefix('admin/jadwal')
+    ->name('admin.jadwal.')
+    ->middleware('cekLevel:1')
+    ->controller(\App\Http\Controllers\Admin\JadwalController::class)
+    ->group(function () {
+        Route::get('/', 'read')->name('read');
+        Route::get('/add', 'add')->name('add');
+        Route::post('/create', 'create')->name('create');
+        Route::get('/edit/{id}', 'edit')->name('edit');
+        Route::post('/update/{id}', 'update')->name('update');
+        Route::get('/delete/{id}', 'delete')->name('delete');
+    });
+
    
